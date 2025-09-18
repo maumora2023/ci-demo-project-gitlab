@@ -1,0 +1,24 @@
+services:
+  proxy:
+    image: nginx:alpine
+    container_name: proxy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/proxy.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/upstream-blue.conf:/etc/nginx/conf.d/upstream.conf:ro
+    depends_on:
+      - app-blue
+      - app-green
+
+  app-blue:
+    image: nginx:alpine
+    container_name: app-blue
+    volumes:
+      - ./html/index-blue.html:/usr/share/nginx/html/index.html:ro
+
+  app-green:
+    image: nginx:alpine
+    container_name: app-green
+    volumes:
+      - ./html/index-green.html:/usr/share/nginx/html/index.html:ro

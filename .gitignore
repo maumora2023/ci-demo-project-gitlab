@@ -1,0 +1,14 @@
+# Maven/Java
+target/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+# OS
+.DS_Store
+Thumbs.db
+# Logs
+*.log
+# Selenium drivers (if any)
+drivers/

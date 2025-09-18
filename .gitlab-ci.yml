@@ -1,0 +1,37 @@
+stages: [build, test, integration]
+
+variables:
+  MAVEN_CLI_OPTS: "-q -B -DskipTests=false -DfailIfNoTests=false"
+
+cache:
+  paths:
+    - .m2/repository
+
+build:
+  stage: build
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - mvn -q -B -DskipTests=true clean package
+  artifacts:
+    paths:
+      - target/*.jar
+
+unit_tests:
+  stage: test
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - mvn $MAVEN_CLI_OPTS test
+  artifacts:
+    when: always
+    reports:
+      junit: target/surefire-reports/*.xml
+
+integration_tests:
+  stage: integration
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - mvn $MAVEN_CLI_OPTS verify
+  artifacts:
+    when: always
+    reports:
+      junit: target/failsafe-reports/*.xml
